@@ -1,0 +1,11 @@
+build/
+dist/
+nbproject/private/
+*.class
+*.war
+*.zip
+target/
+
+# driver JDBC ikut di repo supaya bisa build di mesin lain
+*.jar
+!lib/*.jar
