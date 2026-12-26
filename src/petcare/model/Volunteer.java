@@ -60,6 +60,18 @@ public class Volunteer extends Person implements OperasionalShelter {
         return jamKontribusi * INSENTIF_PER_JAM;
     }
 
+    public String catatJadwalMakan() {
+        return "Mencatat pemberian makan pada shift " + shiftHari + ".";
+    }
+
+    public String lakukanGrooming() {
+        return "Melakukan grooming hewan di area " + areaTugas + ".";
+    }
+
+    public String updateKebersihan() {
+        return "Memperbarui laporan kebersihan kandang.";
+    }
+
     @Override
     public double hitungBiayaAtauInsentif() {
         return hitungInsentif();

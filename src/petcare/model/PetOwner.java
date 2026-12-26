@@ -60,6 +60,17 @@ public class PetOwner extends Person implements OperasionalShelter {
         return durasiTitip * TARIF_PER_HARI;
     }
 
+    /** Aksi menitipkan hewan, teksnya ditampilkan pada dialog Biodata. */
+    public String titipHewan() {
+        return "Menitipkan " + namaHewan + " (" + jenisHewan + ") selama "
+                + durasiTitip + " hari.";
+    }
+
+    /** Status titipan berdasarkan durasi. */
+    public String cekStatusHewan() {
+        return durasiTitip > 0 ? "Titipan aktif" : "Titipan selesai";
+    }
+
     @Override
     public double hitungBiayaAtauInsentif() {
         return hitungBiayaTitip();

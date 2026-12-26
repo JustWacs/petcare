@@ -128,12 +128,17 @@ public class VolunteerController extends CrudController<Volunteer> {
 
     @Override
     protected String teksBiodata(Volunteer data) {
-        return data.getBiodata();
+        return data.getBiodata()
+                + "\n\n" + data.catatJadwalMakan()
+                + "\n" + data.lakukanGrooming()
+                + "\n" + data.updateKebersihan();
     }
 
     private Volunteer bacaForm() {
-        String nama = wajib(txtNama.getText(), "Nama");
-        if (nama == null) {
+        Volunteer data = new Volunteer();
+        data.setNama(txtNama.getText().trim());
+        if (!data.login()) {
+            pesan("Nama wajib diisi.");
             return null;
         }
         Integer jam = angka(txtJam.getText(), "Jam kontribusi");
@@ -144,8 +149,6 @@ public class VolunteerController extends CrudController<Volunteer> {
             pesan("Jam kontribusi harus lebih dari 0.");
             return null;
         }
-        Volunteer data = new Volunteer();
-        data.setNama(nama);
         data.setNoTlp(txtNoTlp.getText().trim());
         data.setAlamat(txtAlamat.getText().trim());
         data.setAreaTugas(txtArea.getText().trim());

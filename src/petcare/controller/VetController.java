@@ -128,12 +128,17 @@ public class VetController extends CrudController<Veterinarian> {
 
     @Override
     protected String teksBiodata(Veterinarian data) {
-        return data.getBiodata();
+        return data.getBiodata()
+                + "\n\n" + data.periksaHewan()
+                + "\n" + data.beriResepObat()
+                + "\n" + data.validasiAdopsi();
     }
 
     private Veterinarian bacaForm() {
-        String nama = wajib(txtNama.getText(), "Nama");
-        if (nama == null) {
+        Veterinarian data = new Veterinarian();
+        data.setNama(txtNama.getText().trim());
+        if (!data.login()) {
+            pesan("Nama wajib diisi.");
             return null;
         }
         Double tarif = desimal(txtTarif.getText(), "Tarif konsultasi");
@@ -144,8 +149,6 @@ public class VetController extends CrudController<Veterinarian> {
             pesan("Tarif konsultasi tidak boleh negatif.");
             return null;
         }
-        Veterinarian data = new Veterinarian();
-        data.setNama(nama);
         data.setNoTlp(txtNoTlp.getText().trim());
         data.setAlamat(txtAlamat.getText().trim());
         data.setSpesialisasi(txtSpesialis.getText().trim());

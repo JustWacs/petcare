@@ -50,6 +50,11 @@ public abstract class Person {
         this.dicatatOleh = dicatatOleh;
     }
 
+    /** Identitas minimum terisi: nama tidak kosong. */
+    public boolean login() {
+        return nama != null && !nama.isBlank();
+    }
+
     /** Biodata lengkap, isinya berbeda tiap subclass. */
     public abstract String getBiodata();
 

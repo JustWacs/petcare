@@ -128,12 +128,16 @@ public class OwnerController extends CrudController<PetOwner> {
 
     @Override
     protected String teksBiodata(PetOwner data) {
-        return data.getBiodata();
+        return data.getBiodata()
+                + "\n\n" + data.titipHewan()
+                + "\n" + data.cekStatusHewan();
     }
 
     private PetOwner bacaForm() {
-        String nama = wajib(txtNama.getText(), "Nama");
-        if (nama == null) {
+        PetOwner data = new PetOwner();
+        data.setNama(txtNama.getText().trim());
+        if (!data.login()) {
+            pesan("Nama wajib diisi.");
             return null;
         }
         Integer durasi = angka(txtDurasi.getText(), "Durasi titip");
@@ -144,8 +148,6 @@ public class OwnerController extends CrudController<PetOwner> {
             pesan("Durasi titip harus lebih dari 0 hari.");
             return null;
         }
-        PetOwner data = new PetOwner();
-        data.setNama(nama);
         data.setNoTlp(txtNoTlp.getText().trim());
         data.setAlamat(txtAlamat.getText().trim());
         data.setNamaHewan(txtHewan.getText().trim());

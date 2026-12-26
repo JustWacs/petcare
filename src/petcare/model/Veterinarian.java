@@ -59,6 +59,18 @@ public class Veterinarian extends Person implements OperasionalShelter {
         return tarifKonsultasi;
     }
 
+    public String periksaHewan() {
+        return "Melakukan pemeriksaan kesehatan hewan pada jadwal " + jadwalKlinik + ".";
+    }
+
+    public String beriResepObat() {
+        return "Memberikan resep obat untuk kasus " + spesialisasi + ".";
+    }
+
+    public String validasiAdopsi() {
+        return "Memvalidasi kelayakan adopsi hewan.";
+    }
+
     @Override
     public String getBiodata() {
         return String.format(Locale.forLanguageTag("id-ID"),
