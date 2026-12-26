@@ -85,6 +85,7 @@ public class MainFrame extends javax.swing.JFrame {
         lblPesan3.setText(String.format(java.util.Locale.forLanguageTag("id-ID"),
                 "%d penghuni terdaftar. Total biaya dan insentif: Rp %,.0f",
                 semua.size(), total));
+        lblStatusKiri.setText("Terhubung ke petcare_db - " + semua.size() + " data dimuat");
     }
 
     /**
